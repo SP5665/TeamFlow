@@ -128,3 +128,137 @@ input:focus, select:focus { border-color: var(--primary); }
     .form-row { flex-direction: column; }
     .welcome { padding: 22px; }
 }
+
+/* Authentication */
+
+.hidden {
+    display: none !important;
+}
+
+.auth-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #f5f3ff;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 38px;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(40, 30, 80, 0.10);
+}
+
+.auth-brand {
+    font-size: 26px;
+    font-weight: 800;
+    color: #6d55c7;
+    margin-bottom: 28px;
+}
+
+.auth-card h1 {
+    font-size: 27px;
+    margin: 12px 0 8px;
+}
+
+.auth-card .muted {
+    margin-bottom: 25px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-form label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dedbea;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.auth-form button {
+    margin-top: 12px;
+    width: 100%;
+}
+
+.auth-switch {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-switch button {
+    border: none;
+    background: none;
+    color: #6d55c7;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logged-in-user {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+}
+
+.logged-in-user small {
+    color: #777;
+    margin-top: 3px;
+}
+
+.secondary-btn {
+    padding: 10px 16px;
+    border: 1px solid #dedbea;
+    background: white;
+    color: #51447f;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.secondary-btn:hover {
+    background: #f5f3ff;
+}
+
+.team-info {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #f5f3ff;
+    border-radius: 10px;
+    color: #51447f;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .topbar-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .logged-in-user {
+        display: none;
+    }
+
+    .auth-card {
+        padding: 26px;
+    }
+}

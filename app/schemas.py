@@ -1,16 +1,37 @@
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, EmailStr
 from typing import Optional
 
 
 class UserCreate(BaseModel):
     name: str
-    email: str
+    email: EmailStr
 
+class RegisterRequest(UserCreate):
+    password: str
+    invitation_token: str
 
-class UserOut(UserCreate):
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str
+
+class UserOut(BaseModel):
     id: int
+    name: str
+    email: EmailStr
+    role: str
     model_config = ConfigDict(from_attributes=True)
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    user: UserOut
+
+
+class PasswordChange(BaseModel):
+    current_password: str
+    new_password: str
 
 
 class ProjectCreate(BaseModel):
@@ -21,6 +42,19 @@ class ProjectCreate(BaseModel):
 class ProjectOut(ProjectCreate):
     id: int
     status: str
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ProjectMemberCreate(BaseModel):
+    user_id: int
+    role: str = "member"
+
+
+class ProjectMemberOut(BaseModel):
+    id: int
+    project_id: int
+    user_id: int
+    role: str
     model_config = ConfigDict(from_attributes=True)
 
 
@@ -67,3 +101,6 @@ class NotificationOut(BaseModel):
     status: str
     attempts: int
     model_config = ConfigDict(from_attributes=True)
+
+class InvitationCreate(BaseModel):
+    email: EmailStr

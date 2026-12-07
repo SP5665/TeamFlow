@@ -8,108 +8,274 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <aside class="sidebar">
-        <div class="brand">✦ TeamFlow</div>
-        <p class="nav-label">WORKSPACE</p>
-        <button class="nav-btn active" data-view="dashboard">▦ Dashboard</button>
-        <button class="nav-btn" data-view="projects">◫ Projects</button>
-        <button class="nav-btn" data-view="tasks">☷ Tasks</button>
-        <button class="nav-btn" data-view="team">♙ Team Members</button>
-        <div class="sidebar-bottom">
-            <span class="avatar">T</span>
-            <div><strong>Team Workspace</strong><small>Project management</small></div>
+
+    <!-- AUTHENTICATION SCREEN -->
+    <section id="auth-screen" class="auth-screen">
+        <div class="auth-card">
+            <div class="auth-brand">✦ TeamFlow</div>
+            <p class="eyebrow">TEAM PROJECT MANAGEMENT</p>
+
+            <div id="login-panel">
+                <h1>Welcome back</h1>
+                <p class="muted">Log in to access your team's workspace.</p>
+
+                <form id="login-form" class="auth-form">
+                    <label>Email address</label>
+                    <input type="email" name="email"
+                           placeholder="Enter your email" required>
+
+                    <label>Password</label>
+                    <input type="password" name="password"
+                           placeholder="Enter your password" required>
+
+                    <button class="primary-btn" type="submit">
+                        Log In
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <button type="button" id="show-register">Create account</button>
+                </p>
+            </div>
+
+            <div id="register-panel" class="hidden">
+                <h1>Create your account</h1>
+                <p class="muted">Join your team's shared workspace.</p>
+
+                <form id="register-form" class="auth-form">
+                    <label>Full name</label>
+                    <input type="text" name="name"
+                           placeholder="Enter your name" required>
+
+                    <label>Email address</label>
+                    <input type="email" name="email"
+                           placeholder="Enter your email" required>
+
+                    <label>Password</label>
+                    <input type="password" name="password"
+                           placeholder="Create a password"
+                           minlength="8" required>
+
+                    <button class="primary-btn" type="submit">
+                        Create Account
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <button type="button" id="show-login">Log in</button>
+                </p>
+            </div>
         </div>
-    </aside>
+    </section>
 
-    <main class="main">
-        <header class="topbar">
-            <div>
-                <p class="eyebrow">WORKSPACE / TEAMFLOW</p>
-                <h1 id="page-title">Dashboard</h1>
-            </div>
-            <button class="primary-btn" id="quick-add">＋ New Project</button>
-        </header>
+    <!-- MAIN APPLICATION -->
+    <div id="app-shell" class="hidden">
 
-        <section class="view active" id="dashboard">
-            <div class="welcome">
+        <aside class="sidebar">
+            <div class="brand">✦ TeamFlow</div>
+            <p class="nav-label">WORKSPACE</p>
+
+            <button class="nav-btn active" data-view="dashboard">▦ Dashboard</button>
+            <button class="nav-btn" data-view="projects">◫ Projects</button>
+            <button class="nav-btn" data-view="tasks">☷ Tasks</button>
+            <button class="nav-btn" data-view="team">♙ Team Members</button>
+
+            <div class="sidebar-bottom">
+                <span class="avatar">T</span>
                 <div>
-                    <p class="eyebrow">YOUR WORKSPACE</p>
-                    <h2>Plan, track and achieve together.</h2>
-                    <p class="muted">A clear view of your team's progress.</p>
+                    <strong>Team Workspace</strong>
+                    <small>Shared workspace</small>
                 </div>
-                <div class="welcome-icon">✦</div>
             </div>
+        </aside>
 
-            <div class="stats">
-                <div class="stat-card"><span>Total Projects</span><strong id="stat-projects">0</strong><small>Across your workspace</small></div>
-                <div class="stat-card"><span>Total Tasks</span><strong id="stat-tasks">0</strong><small>Tasks created</small></div>
-                <div class="stat-card"><span>In Progress</span><strong id="stat-progress">0</strong><small>Currently being worked on</small></div>
-                <div class="stat-card"><span>Completed</span><strong id="stat-done">0</strong><small>Tasks finished</small></div>
-            </div>
-
-            <div class="section-heading">
-                <div><h2>Recent Projects</h2><p class="muted">Your active work at a glance</p></div>
-                <button class="text-btn" data-goto="projects">View all →</button>
-            </div>
-            <div id="recent-projects" class="project-grid"></div>
-        </section>
-
-        <section class="view" id="projects">
-            <div class="section-heading">
-                <div><h2>Projects</h2><p class="muted">Organize work into projects and user stories.</p></div>
-            </div>
-            <form id="project-form" class="form-card">
-                <h3>Create a project</h3>
-                <div class="form-row">
-                    <input name="name" placeholder="Project name" required>
-                    <input name="description" placeholder="Short description">
-                    <button class="primary-btn" type="submit">＋ Add Project</button>
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">WORKSPACE / TEAMFLOW</p>
+                    <h1 id="page-title">Dashboard</h1>
                 </div>
-            </form>
-            <div id="projects-list" class="project-list"></div>
-        </section>
 
-        <section class="view" id="tasks">
-            <div class="section-heading">
-                <div><h2>Task Board</h2><p class="muted">Track tasks across your projects.</p></div>
-            </div>
-            <form id="task-form" class="form-card">
-                <h3>Create a task</h3>
-                <div class="form-row">
-                    <input name="title" placeholder="Task title" required>
-                    <select name="story_id" id="task-story" required><option value="">Select user story</option></select>
-                    <select name="assigned_to" id="task-assignee"><option value="">Unassigned</option></select>
+                <div class="topbar-actions">
+                    <div class="logged-in-user">
+                        <strong id="current-user-name">User</strong>
+                        <small id="current-user-email"></small>
+                    </div>
+                    <button class="secondary-btn" id="logout-btn">Log Out</button>
+                    <button class="primary-btn" id="quick-add">＋ New Project</button>
                 </div>
-                <div class="form-row">
-                    <select name="priority">
-                        <option>Medium</option><option>High</option><option>Low</option>
-                    </select>
-                    <input name="due_date" type="date">
-                    <button class="primary-btn" type="submit">＋ Add Task</button>
-                </div>
-            </form>
-            <div class="board">
-                <div class="board-column"><h3>To Do <span id="todo-count">0</span></h3><div id="todo-list"></div></div>
-                <div class="board-column"><h3>In Progress <span id="progress-count">0</span></h3><div id="progress-list"></div></div>
-                <div class="board-column"><h3>Done <span id="done-count">0</span></h3><div id="done-list"></div></div>
-            </div>
-        </section>
+            </header>
 
-        <section class="view" id="team">
-            <div class="section-heading">
-                <div><h2>Team Members</h2><p class="muted">Manage the people working on your tasks.</p></div>
-            </div>
-            <form id="user-form" class="form-card">
-                <h3>Add a team member</h3>
-                <div class="form-row">
-                    <input name="name" placeholder="Full name" required>
-                    <input name="email" type="email" placeholder="Email address" required>
-                    <button class="primary-btn" type="submit">＋ Add Member</button>
+            <section class="view active" id="dashboard">
+                <div class="welcome">
+                    <div>
+                        <p class="eyebrow">YOUR WORKSPACE</p>
+                        <h2>Plan, track and achieve together.</h2>
+                        <p class="muted">A clear view of your team's progress.</p>
+                    </div>
+                    <div class="welcome-icon">✦</div>
                 </div>
-            </form>
-            <div id="team-list" class="team-grid"></div>
-        </section>
-    </main>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <span>Total Projects</span>
+                        <strong id="stat-projects">0</strong>
+                        <small>Across your workspace</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>Total Tasks</span>
+                        <strong id="stat-tasks">0</strong>
+                        <small>Tasks created</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>In Progress</span>
+                        <strong id="stat-progress">0</strong>
+                        <small>Currently being worked on</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>Completed</span>
+                        <strong id="stat-done">0</strong>
+                        <small>Tasks finished</small>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Projects</h2>
+                        <p class="muted">Your active work at a glance</p>
+                    </div>
+                    <button class="text-btn" data-goto="projects">View all →</button>
+                </div>
+                <div id="recent-projects" class="project-grid"></div>
+            </section>
+
+            <section class="view" id="projects">
+                <div class="section-heading">
+                    <div>
+                        <h2>Projects</h2>
+                        <p class="muted">Organize work into projects and user stories.</p>
+                    </div>
+                </div>
+
+                <form id="project-form" class="form-card">
+                    <h3>Create a project</h3>
+                    <div class="form-row">
+                        <input name="name" placeholder="Project name" required>
+                        <input name="description" placeholder="Short description">
+                        <button class="primary-btn" type="submit">＋ Add Project</button>
+                    </div>
+                </form>
+
+                <div id="projects-list" class="project-list"></div>
+            </section>
+
+            <section class="view" id="tasks">
+                <div class="section-heading">
+                    <div>
+                        <h2>Task Board</h2>
+                        <p class="muted">Track tasks across your projects.</p>
+                    </div>
+                </div>
+
+                <form id="task-form" class="form-card">
+                    <h3>Create a task</h3>
+                    <div class="form-row">
+                        <input name="title" placeholder="Task title" required>
+                        <select name="story_id" id="task-story" required>
+                            <option value="">Select user story</option>
+                        </select>
+                        <select name="assigned_to" id="task-assignee">
+                            <option value="">Unassigned</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <select name="priority">
+                            <option>Medium</option>
+                            <option>High</option>
+                            <option>Low</option>
+                        </select>
+                        <input name="due_date" type="date">
+                        <button class="primary-btn" type="submit">＋ Add Task</button>
+                    </div>
+                </form>
+
+                <div class="board">
+                    <div class="board-column">
+                        <h3>To Do <span id="todo-count">0</span></h3>
+                        <div id="todo-list"></div>
+                    </div>
+                    <div class="board-column">
+                        <h3>In Progress <span id="progress-count">0</span></h3>
+                        <div id="progress-list"></div>
+                    </div>
+                    <div class="board-column">
+                        <h3>Done <span id="done-count">0</span></h3>
+                        <div id="done-list"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="view" id="team">
+                <div class="section-heading">
+                    <div>
+                        <h2>Team Members</h2>
+                        <p class="muted">Everyone in your shared workspace.</p>
+                    </div>
+                </div>
+
+                <!-- ADMIN-ONLY INVITATION PANEL -->
+                <div id="invite-admin-panel" class="form-card hidden">
+                    <h3>＋ Invite a Teammate</h3>
+                    <p class="muted">
+                        Enter your teammate's email address to generate an invitation link.
+                    </p>
+
+                    <form id="invitation-form" class="form-row">
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter teammate's email"
+                            required
+                        >
+                        <button class="primary-btn" type="submit">
+                            Generate Invitation
+                        </button>
+                    </form>
+
+                    <div id="invitation-result" class="hidden">
+                        <p class="muted">
+                            Share this link with your teammate. It expires in 24 hours.
+                        </p>
+
+                        <div class="form-row">
+                            <input
+                                type="text"
+                                id="invitation-link"
+                                readonly
+                            >
+                            <button
+                                type="button"
+                                class="secondary-btn"
+                                id="copy-invitation"
+                            >
+                                Copy Link
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-info">
+                    Only invited members can join this workspace.
+                    Contact your workspace admin for an invitation.
+                </div>
+
+                <div id="team-list" class="team-grid"></div>
+            </section>
+        </main>
+    </div>
 
     <div id="toast" class="toast"></div>
     <script src="/static/script.js"></script>
