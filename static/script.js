@@ -348,6 +348,10 @@ async function loadNotifications() {
 
 $("notification-btn").addEventListener("click", () => {
     $("notification-dropdown").classList.toggle("hidden");
+
+    // Hide the notification count after viewing
+    $("notification-count").classList.add("hidden");
+
     loadNotifications();
 });
 
