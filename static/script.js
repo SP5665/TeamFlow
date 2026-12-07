@@ -322,14 +322,9 @@ async function loadNotifications() {
     if (!currentUser) return;
 
     try {
-        const notificationUrl = `${API}/user/${currentUser.id}/notifications`;
-
-        console.log("Notification URL:", notificationUrl);
-        console.log("Current user:", currentUser);
-
-        const notifications = await request(notificationUrl);
-
-        console.log("Notification response:", notifications);
+        const notifications = await request(
+            `${API}/users/${currentUser.id}/notifications`
+        );
 
         $("notification-count").textContent = notifications.length;
         $("notification-count").classList.toggle(
