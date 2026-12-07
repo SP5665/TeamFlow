@@ -1,3 +1,4 @@
+let notificationsViewed = false;
 
 const API = "/api";
 const TOKEN_KEY = "teamflow_token";
@@ -329,7 +330,7 @@ async function loadNotifications() {
         $("notification-count").textContent = notifications.length;
         $("notification-count").classList.toggle(
             "hidden",
-            notifications.length === 0
+            notifications.length === 0 || notificationsViewed
         );
 
         $("notification-list").innerHTML = notifications.length
@@ -347,11 +348,14 @@ async function loadNotifications() {
 }
 
 $("notification-btn").addEventListener("click", async () => {
-    $("notification-dropdown").classList.toggle("hidden");
+    const dropdown = $("notification-dropdown");
 
-    if (!$("notification-dropdown").classList.contains("hidden")) {
-        await loadNotifications();
+    dropdown.classList.toggle("hidden");
+
+    if (!dropdown.classList.contains("hidden")) {
+        notificationsViewed = true;
         $("notification-count").classList.add("hidden");
+        await loadNotifications();
     }
 });
 
