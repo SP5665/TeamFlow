@@ -4,3 +4,8 @@ __pycache__/
 *.db
 .env
 .vscode/
+
+*.sqlite
+*.sqlite3
+.env.*
+!.env.example

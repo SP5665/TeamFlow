@@ -881,17 +881,19 @@ def delete_task(task_id: int, db: Session = Depends(get_db)):
     "/api/users/{user_id}/notifications",
     response_model=list[NotificationOut]
 )
-def get_notifications(user_id: int, db: Session = Depends(get_db)):
-
-    user = db.query(User).filter(
-        User.id == user_id
-    ).first()
-
-    if not user:
-        raise HTTPException(404, "User not found")
+def get_notifications(
+    user_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    if user_id != current_user.id:
+        raise HTTPException(
+            403,
+            "You can only view your own notifications"
+        )
 
     return db.query(Notification).filter(
-        Notification.user_id == user_id
+        Notification.user_id == current_user.id
     ).order_by(Notification.id.desc()).all()
 
 
