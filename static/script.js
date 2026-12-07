@@ -101,6 +101,7 @@ function showApplication() {
         "hidden",
         currentUser.role !== "admin"
     );
+    loadNotifications();
 }
 
 async function handleInvitation() {
@@ -314,6 +315,41 @@ $("copy-invitation").addEventListener("click", async () => {
     } catch (error) {
         toast("Could not copy link. Please copy it manually.");
     }
+});
+
+// -------------------- NOTIFICATIONS --------------------
+
+async function loadNotifications() {
+    if (!currentUser) return;
+
+    try {
+        const notifications = await request(
+            `${API}/user/${currentUser.id}/notifications`
+        );
+
+        $("notification-count").textContent = notifications.length;
+        $("notification-count").classList.toggle(
+            "hidden",
+            notifications.length === 0
+        );
+
+        $("notification-list").innerHTML = notifications.length
+            ? notifications.map(notification => `
+                <div class="notification-item">
+                    <p>${escapeHTML(notification.message)}</p>
+                    <small>${escapeHTML(notification.status)}</small>
+                </div>
+            `).join("")
+            : `<p class="muted">No notifications yet.</p>`;
+
+    } catch (error) {
+        console.error("Could not load notifications:", error);
+    }
+}
+
+$("notification-btn").addEventListener("click", () => {
+    $("notification-dropdown").classList.toggle("hidden");
+    loadNotifications();
 });
 
 // -------------------- NAVIGATION --------------------
