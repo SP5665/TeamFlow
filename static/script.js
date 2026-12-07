@@ -30,7 +30,6 @@ async function request(url, options = {}) {
         !url.includes("/auth/register")) {
         headers.Authorization = `Bearer ${token}`;
     }
-    console.log("API Request URL:", url);
     const response = await fetch(url, {
         ...options,
         headers
@@ -323,9 +322,14 @@ async function loadNotifications() {
     if (!currentUser) return;
 
     try {
-        const notifications = await request(
-            `${API}/user/${currentUser.id}/notifications`
-        );
+        const notificationUrl = `${API}/user/${currentUser.id}/notifications`;
+
+        console.log("Notification URL:", notificationUrl);
+        console.log("Current user:", currentUser);
+
+        const notifications = await request(notificationUrl);
+
+        console.log("Notification response:", notifications);
 
         $("notification-count").textContent = notifications.length;
         $("notification-count").classList.toggle(
