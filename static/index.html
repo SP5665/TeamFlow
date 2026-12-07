@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamFlow | Agile Project Management</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">✦ TeamFlow</div>
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-btn active" data-view="dashboard">▦ Dashboard</button>
+        <button class="nav-btn" data-view="projects">◫ Projects</button>
+        <button class="nav-btn" data-view="tasks">☷ Tasks</button>
+        <button class="nav-btn" data-view="team">♙ Team Members</button>
+        <div class="sidebar-bottom">
+            <span class="avatar">T</span>
+            <div><strong>Team Workspace</strong><small>Project management</small></div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">WORKSPACE / TEAMFLOW</p>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <button class="primary-btn" id="quick-add">＋ New Project</button>
+        </header>
+
+        <section class="view active" id="dashboard">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">YOUR WORKSPACE</p>
+                    <h2>Plan, track and achieve together.</h2>
+                    <p class="muted">A clear view of your team's progress.</p>
+                </div>
+                <div class="welcome-icon">✦</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card"><span>Total Projects</span><strong id="stat-projects">0</strong><small>Across your workspace</small></div>
+                <div class="stat-card"><span>Total Tasks</span><strong id="stat-tasks">0</strong><small>Tasks created</small></div>
+                <div class="stat-card"><span>In Progress</span><strong id="stat-progress">0</strong><small>Currently being worked on</small></div>
+                <div class="stat-card"><span>Completed</span><strong id="stat-done">0</strong><small>Tasks finished</small></div>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Recent Projects</h2><p class="muted">Your active work at a glance</p></div>
+                <button class="text-btn" data-goto="projects">View all →</button>
+            </div>
+            <div id="recent-projects" class="project-grid"></div>
+        </section>
+
+        <section class="view" id="projects">
+            <div class="section-heading">
+                <div><h2>Projects</h2><p class="muted">Organize work into projects and user stories.</p></div>
+            </div>
+            <form id="project-form" class="form-card">
+                <h3>Create a project</h3>
+                <div class="form-row">
+                    <input name="name" placeholder="Project name" required>
+                    <input name="description" placeholder="Short description">
+                    <button class="primary-btn" type="submit">＋ Add Project</button>
+                </div>
+            </form>
+            <div id="projects-list" class="project-list"></div>
+        </section>
+
+        <section class="view" id="tasks">
+            <div class="section-heading">
+                <div><h2>Task Board</h2><p class="muted">Track tasks across your projects.</p></div>
+            </div>
+            <form id="task-form" class="form-card">
+                <h3>Create a task</h3>
+                <div class="form-row">
+                    <input name="title" placeholder="Task title" required>
+                    <select name="story_id" id="task-story" required><option value="">Select user story</option></select>
+                    <select name="assigned_to" id="task-assignee"><option value="">Unassigned</option></select>
+                </div>
+                <div class="form-row">
+                    <select name="priority">
+                        <option>Medium</option><option>High</option><option>Low</option>
+                    </select>
+                    <input name="due_date" type="date">
+                    <button class="primary-btn" type="submit">＋ Add Task</button>
+                </div>
+            </form>
+            <div class="board">
+                <div class="board-column"><h3>To Do <span id="todo-count">0</span></h3><div id="todo-list"></div></div>
+                <div class="board-column"><h3>In Progress <span id="progress-count">0</span></h3><div id="progress-list"></div></div>
+                <div class="board-column"><h3>Done <span id="done-count">0</span></h3><div id="done-list"></div></div>
+            </div>
+        </section>
+
+        <section class="view" id="team">
+            <div class="section-heading">
+                <div><h2>Team Members</h2><p class="muted">Manage the people working on your tasks.</p></div>
+            </div>
+            <form id="user-form" class="form-card">
+                <h3>Add a team member</h3>
+                <div class="form-row">
+                    <input name="name" placeholder="Full name" required>
+                    <input name="email" type="email" placeholder="Email address" required>
+                    <button class="primary-btn" type="submit">＋ Add Member</button>
+                </div>
+            </form>
+            <div id="team-list" class="team-grid"></div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
