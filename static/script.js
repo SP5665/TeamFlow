@@ -30,7 +30,7 @@ async function request(url, options = {}) {
         !url.includes("/auth/register")) {
         headers.Authorization = `Bearer ${token}`;
     }
-
+    console.log("API Request URL:", url);
     const response = await fetch(url, {
         ...options,
         headers
