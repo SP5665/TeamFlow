@@ -346,13 +346,13 @@ async function loadNotifications() {
     }
 }
 
-$("notification-btn").addEventListener("click", () => {
+$("notification-btn").addEventListener("click", async () => {
     $("notification-dropdown").classList.toggle("hidden");
 
-    // Hide the notification count after viewing
-    $("notification-count").classList.add("hidden");
-
-    loadNotifications();
+    if (!$("notification-dropdown").classList.contains("hidden")) {
+        await loadNotifications();
+        $("notification-count").classList.add("hidden");
+    }
 });
 
 // -------------------- NAVIGATION --------------------
